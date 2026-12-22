@@ -10,16 +10,26 @@ const handler = async (req: Request) => {
   const name = formData.get("name");
   const type = formData.get("type");
   const category = formData.get("category");
+  const description = formData.get("description");
   const price = Number(formData.get("price"));
   const unitsAvailable = Number(formData.get("unitsAvailable"));
+  const specifications = formData.get("specification");
+  let specToAdd = [];
+  if (specifications) {
+    specToAdd = JSON.parse(specifications.toString());
+  }
+
+  console.log(specToAdd);
 
   if (!file) {
     const newProduct = new Product({
       name,
       type,
       category,
+      description,
       price,
       unitsAvailable,
+      specifications: specToAdd,
     });
     await newProduct.save();
     return NextResponse.json({
@@ -41,12 +51,14 @@ const handler = async (req: Request) => {
       name,
       type,
       category,
+      description,
       price,
       unitsAvailable,
       image: {
         filename: file.name,
         url: result.secure_url,
       },
+      specifications: specToAdd,
     });
     await newProduct.save();
     return NextResponse.json({

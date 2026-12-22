@@ -8,11 +8,14 @@ import { use, useState } from "react";
 import { FaCamera } from "react-icons/fa";
 import Loading from "../loading/Loading";
 import Image from "next/image";
+import SpecComponent from "../SpecComponent";
+import Icon from "../Icon";
 
 export interface FormFields {
   name: string;
   type: string;
   category: string;
+  description: string;
   unitsAvailable: Number;
   price: number;
   image: FileList;
@@ -24,11 +27,24 @@ const ProductUploadMain = () => {
   //disable upload button when clicked
   const [isUploading, setIsUploading] = useState(false);
   const pages = [1, 2];
+  //for adding new specifications
+  const [specificationInput, setSpecificationInput] = useState("");
+  const [specifications, setSpecifications] = useState([]);
+  //to check if any specs input is empty
+  const [isAnySpecEmpty, setIsAnySpecEmpty] = useState(false);
+  const [seeAll, setSeeAll] = useState(2);
+
+  //Variable to save deleted spec to undo
+  const [deleted, setDeleted] = useState({
+    index: 0,
+    spec: "",
+  });
   const { register, handleSubmit, reset, watch } = useForm<FormFields>();
 
   const name = watch("name");
   const type = watch("type");
   const category = watch("category");
+  const description = watch("description");
   const [preview, setPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -42,6 +58,7 @@ const ProductUploadMain = () => {
 
   const onSubmit = async (data: FormFields) => {
     setLoading(true);
+    let empty = false;
     setIsUploading(true); // Set isUploading to true when the upload starts
     const formData = new FormData();
     formData.append("name", data.name);
@@ -49,35 +66,63 @@ const ProductUploadMain = () => {
     formData.append("category", data.category);
     formData.append("unitsAvailable", data.unitsAvailable.toString());
     formData.append("price", data.price.toString());
+    formData.append("description", description);
+    formData.append("specification", JSON.stringify(specifications));
 
     if (file) {
       formData.append("image", file);
     }
-    api
-      .post("/api/product/upload", formData)
-      .then((res) => {
-        setIsUploading(false); // Set isUploading to false when the upload is complete
-        if (res.data.status === "okay") {
-          reset();
+
+    specifications.forEach((spec) => {
+      if (spec.trim().length === 0) {
+        empty = true;
+        setIsAnySpecEmpty(empty);
+      }
+    });
+
+    if (empty) {
+      setLoading(false);
+      setIsUploading(false);
+    } else {
+      api
+        .post("/api/product/upload", formData)
+        .then((res) => {
+          setIsUploading(false); // Set isUploading to false when the upload is complete
+          if (res.data.status === "okay") {
+            reset();
+            setPageNumber(1);
+            setLoading(false);
+            setSpecifications([]);
+            setIsUploading(false);
+            toast.success(res.data.message, {
+              theme: "dark",
+              position: "top-center",
+            });
+          }
+        })
+        .catch((error) => {
+          setIsUploading(false); // Set isUploading to false if there's an error
           setLoading(false);
-          toast.success(res.data.message, {
-            theme: "dark",
-            position: "top-center",
-          });
-        }
-      })
-      .catch((error) => {
-        setIsUploading(false); // Set isUploading to false if there's an error
-        setLoading(false);
-        console.error("error", error);
-      });
+          console.error("error", error);
+        });
+    }
   };
 
   const nextPage = (data: FormFields) => {
+    //if fields are empty
     if (!data.name || !data.type || !data.category) {
       return;
     }
     setPageNumber(2);
+  };
+
+  //handle changing specification inputs
+  const handleInputChange = (index, value) => {
+    setSpecifications((prev) => {
+      const updated = [...prev];
+      updated[index] = value;
+      return updated;
+    });
   };
   return (
     <div>
@@ -139,7 +184,7 @@ const ProductUploadMain = () => {
 
         <div className="w-full h-full lg:justify-center lg:my-auto flex flex-col lg:w-[30%]">
           {/* indicator */}
-          <section className="flex gap-1 lg:hidden w-full ">
+          <section className="flex mb-6 gap-1 w-full ">
             {pages.map((page, index) => (
               <div
                 key={index}
@@ -151,7 +196,7 @@ const ProductUploadMain = () => {
           {/* first product details section */}
 
           <section
-            className={`w-full mb-2 ${pageNumber === 1 ? "flex" : "hidden lg:flex"} flex-col gap-3`}
+            className={`w-full mb-2 ${pageNumber === 1 ? "flex" : "hidden"} flex-col gap-3`}
           >
             <div className="flex flex-col gap-1">
               <label
@@ -202,10 +247,25 @@ const ProductUploadMain = () => {
                 className="border outline-none text-[14px] border-border px-3 w-full h-[50px] rounded-[16px]"
               />
             </div>
+            <div className="flex-col flex gap-1">
+              <label
+                htmlFor="category"
+                className="text-text text-[16px] flex flex-col"
+              >
+                Product Description
+              </label>
+              <textarea
+                {...register("description", {
+                  required: "description is required",
+                })}
+                placeholder="Enter product description"
+                className="border outline-none text-[14px] border-border px-3 py-3 w-full h-[100px] rounded-[16px]"
+              />
+            </div>
             <button
               type="button"
               onClick={() => nextPage({ name, type, category } as FormFields)}
-              className="w-full text-[14px] flex justify-center gap-2 mt-3 items-center active:opacity-70 bg-text h-[46px] lg:hidden bg-black text-white rounded-[32px]"
+              className="w-full text-[14px] flex justify-center gap-2 mt-3 items-center active:opacity-70 bg-text h-[46px] bg-black text-white rounded-[32px]"
             >
               Next
               <div className="w-[20px] rotate-180 aspect-square">
@@ -224,7 +284,7 @@ const ProductUploadMain = () => {
           {/* Second product details section */}
 
           <section
-            className={`w-full ${pageNumber === 2 ? "flex" : "hidden lg:flex"} flex-col gap-3`}
+            className={`w-full ${pageNumber === 2 ? "flex" : "hidden"} flex-col gap-3`}
           >
             <div className="flex flex-col gap-1">
               <label
@@ -258,11 +318,75 @@ const ProductUploadMain = () => {
                 className="border outline-none text-[14px] border-border px-3 w-full h-[50px] rounded-[16px]"
               />
             </div>
+            <div>
+              <h3 className="text-[16px] mb-2">Specifications</h3>
+
+              {specifications?.length === 0 ? (
+                <p className="text-[14px] mb-2 text-[#CECECE]">
+                  No specifications added.
+                </p>
+              ) : (
+                <ul className="flex flex-col gap-2">
+                  {specifications
+                    ?.filter((i, index) => index + 1 < seeAll)
+                    ?.map((spec: string, index: number) => (
+                      <SpecComponent
+                        key={index}
+                        setDeleted={setDeleted}
+                        handleInputChange={handleInputChange}
+                        index={index}
+                        spec={spec}
+                        setIsAnySpecEmpty={setIsAnySpecEmpty}
+                        setSpecifications={setSpecifications}
+                      />
+                    ))}
+                </ul>
+              )}
+              {isAnySpecEmpty && (
+                <h3 className="text-[14px] mt-3 text-red-500">
+                  Don't leave any specifications empty
+                </h3>
+              )}
+            </div>
+            {/*Use to show less or all*/}
+            <p
+              onClick={() => (seeAll === 2 ? setSeeAll(1000000) : setSeeAll(2))}
+              className="w-full cursor-pointer text-right text-[14px]"
+            >
+              {seeAll !== 2 ? "See less" : "See All"}
+            </p>
+            <div className="flex gap-2">
+              <input
+                className="border outline-none text-[14px] border-border px-3 w-full h-[50px] rounded-[16px] w-full h-[50px] rounded-[16px]"
+                type="text"
+                placeholder="Enter specification"
+                value={specificationInput}
+                onChange={(e) => {
+                  setIsAnySpecEmpty(false);
+                  setSpecificationInput(e.target.value);
+                }}
+              />
+              <button
+                className="h-[50px] flex items-center px-4 bg-[#F0F0F0] rounded-[16px] bg-prim0 ary-40text-white text-[14px] active:opacity-70"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (specificationInput.trim()) {
+                    setSpecifications((prev) => [
+                      ...prev,
+                      specificationInput.trim(),
+                    ]);
+                    setSpecificationInput("");
+                  }
+                }}
+              >
+                Add
+              </button>
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setPageNumber(1)}
-                className="flex lg:hidden justify-center w-[60px] mt-3 items-center bg-text h-[46px] active:opacity-70 bg-black text-white rounded-[32px]"
+                className="flex justify-center w-[60px] mt-3 items-center bg-text h-[46px] active:opacity-70 bg-black text-white rounded-[32px]"
               >
                 <div className="w-[20px] aspect-square">
                   <Image
@@ -302,6 +426,22 @@ const ProductUploadMain = () => {
           </section>
         </div>
       </form>
+      <button
+        onClick={(e) => {
+          e.preventDefault();
+          if (deleted.spec.length > 0) {
+            setSpecifications((prev) =>
+              prev.toSpliced(deleted.index, 0, deleted.spec),
+            );
+          }
+
+          setDeleted((prev) => ({ ...prev, spec: "" }));
+        }}
+        className={`fixed ${deleted.spec ? "top-20" : "-top-300"} bottom-10 text-black transition-all ease-in-out duration-800 left-[50%] bg-white font-medium cursor-pointer shadow-[0_0_16px_rgba(189,189,189,0.25)] translate-x-[-50%] flex items-center text-[16px] justify-center px-8 h-fit flex gap-2 py-4 rounded-[32px]`}
+      >
+        <Icon size={20} src="/icons/undo-icon.svg" alt="undo icon" />
+        Undo
+      </button>
     </div>
   );
 };

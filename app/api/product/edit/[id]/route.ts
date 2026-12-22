@@ -7,7 +7,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 
 const handler = async (
   req: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) => {
   await dbConnect();
   const { id } = await context.params;
@@ -31,16 +31,26 @@ const handler = async (
   const name = formData.get("name");
   const type = formData.get("type");
   const category = formData.get("category");
+  const description = formData.get("description");
   const price = Number(formData.get("price"));
   const unitsAvailable = Number(formData.get("unitsAvailable"));
+  const specifications = formData.get("specification");
+  let specToAdd = [];
+  if (specifications) {
+    specToAdd = JSON.parse(specifications.toString());
+  }
+
+  console.log("specifications", specToAdd);
 
   if (!file) {
     const product = await Product.findByIdAndUpdate(id, {
       name,
       type,
       category,
+      description,
       price,
       unitsAvailable,
+      $set: { specifications: specToAdd },
     });
     await product.save();
     return NextResponse.json({
@@ -62,8 +72,10 @@ const handler = async (
       name,
       type,
       category,
+      description,
       price,
       unitsAvailable,
+      $set: { specifications: specToAdd },
       image: {
         filename: file.name,
         url: result.secure_url,

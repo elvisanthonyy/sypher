@@ -5,6 +5,7 @@ export interface IProduct extends Document {
   name: string;
   type: string;
   category: string;
+  description: string;
   unitsAvailable: Number;
   price: number;
   image: {
@@ -25,6 +26,10 @@ const ProdusctSchema = new mongoose.Schema<IProduct>(
       required: true,
     },
     category: {
+      type: String,
+      required: true,
+    },
+    description: {
       type: String,
       required: true,
     },

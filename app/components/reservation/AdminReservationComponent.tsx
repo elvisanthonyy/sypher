@@ -67,7 +67,7 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
   return (
     <>
       <div
-        className={`w-full gap-4 text-[14px] p-4 bg-white border rounded-[20px] min-h-60 ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-sypher-light-border`}
+        className={`w-full gap-4 text-[14px] p-4 bg-white border rounded-[32px] min-h-60 ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-sypher-light-border`}
       >
         <Modal
           title={

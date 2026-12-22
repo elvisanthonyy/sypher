@@ -33,16 +33,18 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
           ></Image>
         )}
       </div>
-      <div className="flex relative gap-1 md:h-full md:py-2 flex-col h-fit w-full">
-        <div className="flex h-fit pt-4 justify-between items-center w-full">
-          <div className="font-semibold flex items-center text-[16px] text-secondary-700">{`₦${product?.price?.toLocaleString()}`}</div>
+      <div className="flex relative md:justify-center mb-10 gap-2 md:h-full md:py-2 flex-col h-fit w-full">
+        <div className="flex h-fit justify-between items-center w-full">
+          <div className="font-bold tracking-[-4%] flex items-center text-[16px] text-secondary-700">
+            {`₦${product?.price?.toLocaleString()}`}
+          </div>
           <div className="md:absolute md:bottom-2 md:left-0 flex md:items-center bg-[#f2f2f2] md:p-1 md:pl-2 rounded-[32px] gap-2">
             <p className="hidden md:flex text-[12px]">Available Units</p>
-            <div className="text-[8px] text-white bg-text w-5 aspect-square flex justify-center items-center md:bg-primary-400 rounded-full">{`${Number(product?.unitsAvailable)}`}</div>
+            <div className="text-[8px] text-white w-5 aspect-square flex justify-center items-center bg-primary-400 rounded-full">{`${Number(product?.unitsAvailable)}`}</div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0">
           <h1 className="text-[14px] font-semibold flex ">{product?.name}</h1>
 
           <div className="text-[14px]">{product?.category}</div>

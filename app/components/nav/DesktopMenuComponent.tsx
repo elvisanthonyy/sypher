@@ -26,7 +26,7 @@ const DesktopMenuComponent = ({ name }: ChildProps) => {
           className={`w-full ${name === "admin" && link.label === "Admin" ? "hidden" : "block"}`}
           href={link.link}
         >
-          <div className="w-full transition-all duration-500 ease-in px-4 py-1 rounded-[32px] hover:bg-text hover:text-white px-4 shrink-0 gap-6 flex items-center">
+          <div className="w-full transition-all duration-500 ease-in px-4 py-1 rounded-[32px] hover:px-6 hover:bg-primary-500/10 hover:text-primary-600 px-4 shrink-0 gap-6 flex items-center">
             {link.label}
           </div>
         </Link>

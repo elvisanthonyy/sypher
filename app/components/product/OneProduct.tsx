@@ -30,7 +30,7 @@ const OneProduct = () => {
     }
   }, [product, cart]);
   return (
-    <div className="flex p-3 my-3 gap-2 w-full bg-white rounded-[16px] text-black border border-border justify-start pb-4 lg:flex-row items-center flex-col h-fit">
+    <div className="flex p-3 my-3 gap-8 w-full bg-white rounded-[16px] text-black border border-border justify-start pb-4 lg:flex-row items-start flex-col h-fit">
       <section className="shrink-0 rounded-[4px] overflow-hidden border-b border-b-border w-full lg:w-[375px] lg:h-[333px] min-h-50 bg-gray-300">
         {product?.image?.url && (
           <Image
@@ -42,24 +42,30 @@ const OneProduct = () => {
           />
         )}
       </section>
-      <section className="flex lg-py-4 lg:w-full lg:w-[50%] lg:items-center lg:h-[333px] lg:gap-6 lg:flex-row px-2 flex-col h-[50%] w-full ">
-        <div className="flex lg:w-[50%] relative lg:justify-center lg:h-full lg:justify-between flex-col gap-2">
-          <div className="flex flex-col gap-2">
-            <div className="text-[16px] text-text font-semibold">
-              {product?.price && `₦${product?.price}.00`}
-            </div>
-            <div className="w-full text-[14px] text-[#77777] flex-col flex mb-1 justify-between">
-              <div>{product?.name}</div>
-              <div className="">{product?.category}</div>
-              <div className="">
-                {product?.unitsAvailable &&
-                  `Units Available - ${product?.unitsAvailable}`}
+      <section className="flex lg-py-4 lg:w-[40%] lg:items-center lg:h-[333px] lg:gap-6 lg:flex-row px-2 flex-col h-[50%] w-full ">
+        <div className="flex lg:flex-row pt-4 lg:items-start gap-8 lg:w-full relative lg:h-full flex-col gap-2">
+          <div className="flex flex-col gap-8">
+            <div className="w-full text-[14px] text-[#77777] flex-col flex gap-3 justify-between">
+              <div className="text-[16px] text-secondary-700 font-semibold">
+                {product?.price && `₦${product?.price}.00`}
+              </div>
+              <div className="flex flex-col">
+                <div className="">{product?.name}</div>
+                <div className="text-[#777777]">{product?.category}</div>
+                <div className="text-[#777777]">
+                  Units Available -{" "}
+                  {product?.unitsAvailable ? product?.unitsAvailable : 0}
+                </div>
               </div>
             </div>
+            <p className="text-[14px] leading-[19.6px] h-fit text-[#595959]">
+              {product?.description}
+            </p>
           </div>
-          <div className="fixed bg-white z-60 lg:absolute lg:bottom-0 lg:translate-x-0 lg:left-0 -translate-x-[50%] bottom-0 bg-white left-[50%] lg:px-0 px-5 md:px-[128px] lg:px-4 pt-3 pb-5 w-full">
+
+          <div className="fixed bg-white z-60 lg:absolute lg:bottom-0 lg:translate-x-0 lg:left-0 -translate-x-[50%] bottom-0 bg-white left-[50%] lg:px-0 px-5 md:px-[128px] md:pt-0 md:pb-0 pt-3 pb-5 w-full">
             {isInCart ? (
-              <div className="w-full h-18 rounded-lg flex justify-between items-center ">
+              <div className="w-full h-18 md:h-fit rounded-lg flex justify-between items-center ">
                 <button
                   onClick={() => {
                     const newQty = (qty ?? 0) - 1;
@@ -122,6 +128,22 @@ const OneProduct = () => {
             </div>
           ))}
         </div>*/}
+      </section>
+      <section className="w-fit pt-4 gap-2 flex flex-col">
+        <h3 className="text-[18px] tracking-[-4%] font-semibold text-[#454545]">
+          Specifications
+        </h3>
+        <ul className="pt-2 border-t border-[#d8d8d8]">
+          {product?.specifications?.map((spec, index) => (
+            <li
+              key={index}
+              className="text-[14px]  text-[#595959] items-center flex gap-2 text-text"
+            >
+              <span className="h-2 aspect-square rounded-full bg-primary-400"></span>
+              {spec}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

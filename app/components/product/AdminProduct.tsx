@@ -42,54 +42,53 @@ const AdminProduct = ({
   };
   return (
     <div
-      className={` w-full p-3 ${selectedFilter === "all" || selectedFilter === product.category.toLowerCase() ? "flex" : "hidden"} flex-col gap-3 rounded-[20px] text-black border border-border justify-center bg-white h-fit`}
+      className={` w-full p-3 ${selectedFilter === "all" || selectedFilter === product.category.toLowerCase() ? "flex" : "hidden"} gap-[14px] rounded-[26px] text-black border h-40 border-border justify-center bg-white`}
     >
-      <div className="shrink-0 flex flex-col overflow-hidden">
-        <DeleteModal
-          api={deleteProduct}
-          isDeleteModalOpen={isDeleteModalOpen}
-          setIsDeleteModalOpen={setIsDeleteModalOpen}
-        />
-        <section className="flex gap-3 items-center w-full h-full">
-          {product?.image?.url && (
-            <div className="h-[86px] rounded-[8px] aspect-square overflow-hidden">
-              <Image
-                height={300}
-                width={500}
-                alt="product image"
-                src={product?.image?.url}
-                className="h-full object-cover"
-              />
-            </div>
-          )}
-          <div className="flex text-[14px] text-text flex-col">
-            <div className="text-[16px] text-secondary-700 font-semibold">
-              {product?.price && `₦${product?.price}.00`}
-            </div>
-            <div className="font-semibold">{product?.name}</div>
-
-            <div className="">{product?.category}</div>
+      <DeleteModal
+        api={deleteProduct}
+        isDeleteModalOpen={isDeleteModalOpen}
+        setIsDeleteModalOpen={setIsDeleteModalOpen}
+      />
+      <section className="flex gap-3 items-center h-full">
+        {product?.image?.url && (
+          <div className="h-full rounded-[14px] aspect-square overflow-hidden">
+            <Image
+              height={300}
+              width={500}
+              alt="product image"
+              src={product?.image?.url}
+              className="h-full object-cover"
+            />
           </div>
-        </section>
-      </div>
-      <div className="flex flex-col text-[14px] w-full ">
-        <div className="h-full flex px-0">
+        )}
+      </section>
+
+      <section className="flex flex-col gap-4 text-[14px] h-full w-full justify-end">
+        <div className="flex text-[14px] text-text flex-col">
+          <div className="text-[16px] text-secondary-700 font-semibold">
+            {product?.price && `₦${product?.price}.00`}
+          </div>
+          <div className="font-semibold">{product?.name}</div>
+
+          <div className="">{product?.category}</div>
+        </div>
+        <div className="flex px-0 pt-[14px] border-t border-[#d8d8d8]">
           <button
             onClick={() => router.push(`/product/edit/${product._id}`)}
-            className="w-full active:opacity-70 mr-4 h-10 gap-2 h-[32px] rounded-[12px] flex justify-center items-center bg-text text-white"
+            className="w-full active:opacity-70 mr-4 gap-2 h-[34px] rounded-[14px] flex justify-center items-center bg-text text-white"
           >
-            Edit{" "}
             <ButtonIcon size={16} icon="/icons/admin-product-edit-icon.svg" />
+            <p className=" md:hidden xl:flex"> Edit </p>
           </button>
           <button
             onClick={() => setIsDeleteModalOpen(true)}
-            className="w-full h-[32px] rounded-[12px] flex justify-center items-center active:opacity-70 bg-primary-400 gap-2  text-white"
+            className="w-full h-[34px] rounded-[14px] flex justify-center items-center active:opacity-70 bg-primary-400 gap-2  text-white"
           >
-            Delete{" "}
             <ButtonIcon size={16} icon="/icons/admin-product-delete-icon.svg" />
+            <p className=" md:hidden xl:flex">Delete </p>
           </button>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

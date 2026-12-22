@@ -10,10 +10,12 @@ export interface CartItem {
   name?: string | undefined;
   type?: string | undefined;
   category?: string | undefined;
+  description?: string | undefined;
   price?: number | undefined;
   qty?: number | undefined;
   productId?: string | undefined;
   unitsAvailable?: number | undefined;
+  specifications?: [string];
   image: {
     filename: string;
     url: string;
@@ -80,9 +82,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           name: item?.name,
           type: item?.type,
           category: item?.category,
+          description: item?.description,
           price: item.price,
           qty: 1,
           imageURL: item?.image?.url,
+          specification: item?.specifications,
         })
         .then((res) => {
           setCart((prev) => {

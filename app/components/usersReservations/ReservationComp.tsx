@@ -4,6 +4,7 @@ import Modal from "../Modal";
 import { useState } from "react";
 import api from "@/libs/api";
 import { useRouter } from "next/navigation";
+import Icon from "../Icon";
 
 interface ChildProps {
   reservation: IReservation;
@@ -15,6 +16,7 @@ const progressBtns = [
     label: "pending",
     iconUrl: "/icons/pending.svg",
     color: "#FFDE00",
+    textColor: "#F1B50E",
   },
   {
     label: "success",
@@ -67,13 +69,13 @@ const ReservationComp = ({ reservation, selectedFilter }: ChildProps) => {
   return (
     <>
       <div
-        className={`w-full gap-4 text-[14px] p-4 bg-white border rounded-[20px] h-fit ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-border`}
+        className={`w-full gap-[28px] text-[14px] p-4 bg-white border rounded-[32px] h-fit ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-border`}
       >
         <Modal
           title={
             reservation?.status.at(-1) === "cancelled"
-              ? "Restart Reserver!"
-              : "Cancel Reserver!!"
+              ? "Restart Reservation!"
+              : "Cancel Reservation!!"
           }
           subTitle={
             reservation?.status.at(-1) === "cancelled"
@@ -93,12 +95,15 @@ const ReservationComp = ({ reservation, selectedFilter }: ChildProps) => {
         {/*<div className="border-b text-md mb-3 border-b-sypher-light-border">
           {`Order ID - ${reserve?._id}`}
         </div>*/}
-        <section className="flex w-full items-start justify-between">
-          <div className="flex flex-col gap-1">
-            <div className="w-full text-[16px] text-text font-semibold flex items-center">
-              <div className="text-sypher-light-text">{reservation.name}</div>
+        <section className="flex w-full items-center justify-between">
+          <div className="flex gap-3 items-center">
+            <div className="w-[39px] flex items-center justify-center h-[39px] shrink-0 rounded-full bg-[#239BB3]">
+              <Icon src="/icons/user-reservation.svg" alt="user" size={28} />
             </div>
-            <div className="w-full text-[12px] flex items-center">
+            <div className="w-full flex-col items-start flex items-center">
+              <div className="text-sypher-light-text text-[18px] text-text font-semibol">
+                {reservation.name}
+              </div>
               <div className="text-[#b4b4b4]">{reservation.email}</div>
             </div>
           </div>
@@ -106,6 +111,7 @@ const ReservationComp = ({ reservation, selectedFilter }: ChildProps) => {
           <ProgressBtnComp
             label={progressBtn ? progressBtn?.label : fallBack.label}
             colour={progressBtn ? progressBtn?.color : fallBack.color}
+            textColor={progressBtn ? progressBtn?.textColor : fallBack.color}
             iconUrl={progressBtn ? progressBtn?.iconUrl : "/icons"}
           />
         </section>
@@ -130,10 +136,10 @@ const ReservationComp = ({ reservation, selectedFilter }: ChildProps) => {
             )}`}</div>
           </div>
         </section>
-        <section className="w-full flex justify-end">
+        <section className="w-full h-[39px] flex justify-start">
           <button
             onClick={() => setIsCancelModalOpen(true)}
-            className={`px-10 ${reservation?.status.at(-1) === "success" ? "hidden" : "flex"} items-center cursor-pointer tracking-[-2%] h-[31px] text-[12px] bg-primary-400 text-white rounded-[16px]`}
+            className={`px-15 ${reservation?.status.at(-1) === "success" ? "hidden" : "flex"} items-center cursor-pointer tracking-[-2%] h-[39px] text-[12px] bg-primary-400 text-white rounded-[20px]`}
           >
             {reservation?.status.at(-1) === "cancelled" ? "Restart" : "cancel"}
           </button>
