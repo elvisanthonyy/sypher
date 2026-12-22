@@ -17,10 +17,10 @@ const handler = async (req: Request) => {
   }
 
   try {
-    const allOrders = await Reservation.find();
+    const allReservations = await Reservation.find();
 
     return NextResponse.json(
-      { message: "reservations gotten", allOrders },
+      { message: "reservations gotten", allReservations },
       { status: 200 },
     );
   } catch (error) {

@@ -97,7 +97,7 @@ const ReservationComp = ({ reservation, selectedFilter }: ChildProps) => {
         </div>*/}
         <section className="flex w-full items-center justify-between">
           <div className="flex gap-3 items-center">
-            <div className="w-[39px] flex items-center justify-center h-[39px] shrink-0 rounded-full bg-[#239BB3]">
+            <div className="w-[39px] flex items-center justify-center h-[39px] shrink-0 rounded-full bg-[#1e8aa0]">
               <Icon src="/icons/user-reservation.svg" alt="user" size={28} />
             </div>
             <div className="w-full flex-col items-start flex items-center">

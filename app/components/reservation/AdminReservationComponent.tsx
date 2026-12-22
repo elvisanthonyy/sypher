@@ -5,6 +5,7 @@ import { useState } from "react";
 import api from "@/libs/api";
 import { useRouter } from "next/navigation";
 import ButtonIcon from "../admin/ButtonIcon";
+import Completeodal from "../CompleteModal";
 
 interface ChildProps {
   reservation: IReservation;
@@ -15,7 +16,7 @@ const progressBtns = [
   {
     label: "pending",
     iconUrl: "/icons/pending.svg",
-    color: "#FFDE00",
+    color: "#595959",
   },
   {
     label: "success",
@@ -45,6 +46,9 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
   //variable to open and close delete modal
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
 
+  //variable for complete modal
+  const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
+
   //cancel order api
   const cancelReservationApi = () => {
     api
@@ -67,7 +71,7 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
   return (
     <>
       <div
-        className={`w-full gap-4 text-[14px] p-4 bg-white border rounded-[32px] min-h-60 ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-sypher-light-border`}
+        className={`w-full gap-[28px] text-[14px] p-4 bg-white border rounded-[32px] min-h-60 ${selectedFilter === "all" || selectedFilter === progressBtn.label ? "flex" : "hidden"} flex-col justify-start border-sypher-light-border`}
       >
         <Modal
           title={
@@ -90,11 +94,22 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
           isDeleteModalOpen={isCancelModalOpen}
           setIsDeleteModalOpen={setIsCancelModalOpen}
         />
+
+        <Completeodal
+          title={"Complete Sale"}
+          subTitle={
+            "By taking this action you're identifying that reservation has been paid for and collected"
+          }
+          actionButtonTitle={"Complete"}
+          api={cancelReservationApi}
+          isCompleteModalOpen={isCompleteModalOpen}
+          setIsCompleteModalOpen={setIsCompleteModalOpen}
+        />
         {/*<div className="border-b text-md mb-3 border-b-sypher-light-border">
           {`Order ID - ${order?._id}`}
         </div>*/}
-        <section className="flex w-full items-start justify-between">
-          <div className="flex items-center gap-2 ">
+        <section className="flex w-full items-center justify-between">
+          <div className="flex items-center gap-3">
             <div className="h-11 aspect-square flex items-center justify-center bg-[#f2f2f2] rounded-full">
               <ButtonIcon size={24} icon="/icons/admin-icon.svg" />
             </div>
@@ -115,7 +130,7 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
           />
         </section>
 
-        <section className="flex rounded-[16px] flex-col gap-1 border-border">
+        <section className="flex rounded-[16px] flex-col border-border">
           <div className="w-full justify-between flex items-center">
             <div className="text-[#868686]">Product Name:</div>
             <div className="font-semibold">{reservation.productName}</div>
@@ -137,6 +152,7 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
         </section>
         <section className="w-full flex gap-4 justify-start">
           <button
+            onClick={() => setIsCompleteModalOpen(true)}
             className={`px-10 ${reservation?.status.at(-1) === "success" ? "hidden" : "flex"} items-center cursor-pointer h-[31px] text-[12px] bg-text text-white rounded-[16px]`}
           >
             complete

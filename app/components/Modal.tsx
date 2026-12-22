@@ -28,7 +28,7 @@ const Modal = ({
       onClick={() => setIsDeleteModalOpen(false)}
       className={
         isDeleteModalOpen
-          ? "bg-black/50 fixed z-40 inset-0 flex items-center justify-center"
+          ? "bg-black/50 fixed z-300 inset-0 flex items-center justify-center"
           : "hidden"
       }
     >
