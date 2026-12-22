@@ -39,16 +39,18 @@ const CategoryComponent = ({
 
   return (
     <section
-      className={` ${productsWithPriceFilter?.length > 0 ? "flex" : "hidden"} flex pt-5 px-4 md:px-[128px] flex-col gap-2 w-full`}
+      className={` ${productsWithPriceFilter?.length > 0 ? "flex" : "hidden"} flex  flex-col pt-3  gap-3 w-full`}
     >
-      <div className="font-semibold tracking-[-2%] text-[16px] text-text">
+      <div className="font-semibold px-4 md:px-[128px] tracking-[-2%] text-[16px] text-text">
         {`${mainName.join("")} Products`}
       </div>
-      <div className="flex shrink-0 pb-4 custom-scrollbar border-b border-border overflow-x-scroll justify-start items-center w-auto min-w-full ">
+      <div className="flex px-4 md:px-[128px] shrink-0 custom-scrollbar border-b border-border overflow-x-scroll md:pb-4 gap-3 justify-start items-center w-auto min-w-full ">
         {productsWithPriceFilter?.map((product: IProduct) => (
-          <div key={product._id.toString()} className={`flex mx-1`}>
-            <ProductComponent mainRange={mainRange} product={product} />
-          </div>
+          <ProductComponent
+            key={product._id.toString()}
+            mainRange={mainRange}
+            product={product}
+          />
         ))}
       </div>
     </section>

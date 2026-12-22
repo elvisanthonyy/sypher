@@ -20,7 +20,7 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
   return (
     <div
       onClick={() => router.replace(`/one/product/${product._id}`)}
-      className={`flex text-text pb-1 md:pb-0 cursor-pointer justify-start gap-3 items-center flex-col md:bg-white md:rounded-[8px] md:border md:border-[#d8d8d8] md:flex-row md:h-[180px] w-41.5 md:w-[400px]`}
+      className={`flex text-text md:pb-0 cursor-pointer justify-start gap-3 items-center flex-col md:bg-white md:rounded-[8px] md:border md:border-[#d8d8d8] md:flex-row pb-4 shrink-0 md:h-[180px] w-41.5 md:w-[400px]`}
     >
       <div className="shrink-0 rounded-[8px] overflow-hidden flex justify-center items-center w-full md:w-[50%] md:h-full aspect-square bg-border">
         {product?.image?.url && (
@@ -33,14 +33,14 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
           ></Image>
         )}
       </div>
-      <div className="flex relative md:justify-center min-w-0 mb-10 gap-2 md:h-full md:py-2 flex-col h-fit w-full">
+      <div className="flex relative md:justify-center min-w-0 gap-0 md:h-full md:py-2 flex-col h-fit w-full">
         <div className="flex h-fit justify-between items-center w-full">
-          <div className="font-bold tracking-[-4%] flex items-center text-[16px] text-secondary-700">
+          <div className="font-bold tracking-[-2%] flex items-center text-[18px] text-secondary-700">
             {`₦${product?.price?.toLocaleString()}`}
           </div>
           <div className="md:absolute md:bottom-2 md:left-0 flex md:items-center bg-[#f2f2f2] md:p-1 md:pl-2 rounded-[32px] gap-2">
             <p className="hidden md:flex text-[12px]">Available Units</p>
-            <div className="text-[8px] text-white w-5 aspect-square flex justify-center items-center bg-primary-400 rounded-full">{`${Number(product?.unitsAvailable)}`}</div>
+            <div className="text-[8px] text-white w-5 aspect-square flex justify-center items-center bg-text rounded-full">{`${Number(product?.unitsAvailable)}`}</div>
           </div>
         </div>
 
