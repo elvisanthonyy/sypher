@@ -7,7 +7,7 @@ interface ChildProps {
   subTitle?: string;
   cancelButtonTitle?: string;
   actionButtonTitle?: string;
-  api: () => void;
+  api: (type: string) => void;
   isDeleteModalOpen: boolean;
   setIsDeleteModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
@@ -56,7 +56,7 @@ const Modal = ({
             {cancelButtonTitle ? cancelButtonTitle : "Cancel"}
           </button>
           <button
-            onClick={api}
+            onClick={() => api("others")}
             className="px-4 w-full py-2 bg-primary-400 h-[41px] text-white rounded-[8px] hover:bg-red-600"
           >
             {actionButtonTitle ? actionButtonTitle : "Delete"}

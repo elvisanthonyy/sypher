@@ -17,6 +17,14 @@ const handler = async (req: Request) => {
   }
 
   try {
+    const existingReservation = Reservation.find({ userId: userId });
+
+    if (existingReservation) {
+      return NextResponse.json({
+        status: "error",
+        message: "Product has been reserved by you already",
+      });
+    }
     const product = await Product.findById(productId);
     const reservation = new Reservation({
       userId,

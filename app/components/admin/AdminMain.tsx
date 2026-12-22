@@ -13,9 +13,9 @@ interface ChildProps {
 
 const AdminMain = ({ details }: ChildProps) => {
   return (
-    <div className="w-full lg:px-[128px] lg:flex-row flex flex-col gap-4 px-4">
+    <div className="w-full lg:px-[128px] md:flex-row flex flex-col gap-4 px-4">
       {/* Website details section */}
-      <section className="bg-primary-500 shrink-0 lg:w-[398px] flex flex-col gap-8 rounded-[26px] p-4">
+      <section className="bg-primary-500 shrink-0 md:w-[398px] flex flex-col gap-8 rounded-[26px] p-4">
         <h1 className="text-[18px] font-semibold text-[#FDF8F7]">
           Website details
         </h1>
@@ -36,7 +36,7 @@ const AdminMain = ({ details }: ChildProps) => {
       </section>
 
       {/* Actions section */}
-      <section className="flex lg:w-full flex-col gap-3">
+      <section className="flex md:w-full flex-col gap-3">
         <h1 className="text-[18px] font-semibold border-b border-border pb-2 text-text">
           Actions
         </h1>

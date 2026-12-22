@@ -27,7 +27,7 @@ const AdminOrderMain = ({ reservations }: ChildProps) => {
         ))}
       </div>
       {reservations?.length > 0 ? (
-        <div className="w-full lg:grid md:grid-cols-2 lg:grid-cols-3 px-4 lg:px-[128px] gap-2 flex flex-col items-center">
+        <div className="w-full md:grid md:grid-cols-2 lg:grid-cols-3 px-4 lg:px-[128px] gap-2 flex flex-col items-center">
           {reservations?.map((reservation: IReservation) => (
             <AdminOrderComponent
               key={reservation?._id.toString()}

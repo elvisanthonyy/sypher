@@ -2,6 +2,7 @@
 import { CartItem } from "@/app/context/CartContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import ButtonIcon from "../admin/ButtonIcon";
 
 interface ChildProps {
   cartItem: CartItem;
@@ -41,15 +42,17 @@ const CartProductItem = ({ cartItem, removeFromCart }: ChildProps) => {
                 `/product/reservation/${cartItem.productId ? cartItem.productId : cartItem._id}`,
               )
             }
-            className="w-full cursor-pointer active:opacity-70 h-[34px] text-[14px] text-white bg-primary-400 rounded-[14px]"
+            className="w-full cursor-pointer flex items-center justify-center gap-2 active:opacity-70 h-[34px] text-[14px] pr-1  text-white bg-primary-400 rounded-[14px]"
           >
-            Reserve
+            <ButtonIcon size={16} icon="/icons/edit-icon.svg" />
+            <p className="lg:hidden">Reserve</p>
           </button>
           <button
             onClick={removeFromCart}
-            className="w-full cursor-pointer bg-text active:opacity-70 h-[34px]  text-[14px] text-white rounded-[14px]"
+            className="w-full flex items-center justify-center gap-2 cursor-pointer bg-text active:opacity-70 h-[34px] pr-1 text-[14px] text-white rounded-[14px]"
           >
-            Delete
+            <ButtonIcon size={16} icon="/icons/trash-icon.svg" />
+            <p className="lg:hidden">Delete</p>
           </button>
         </div>
       </section>

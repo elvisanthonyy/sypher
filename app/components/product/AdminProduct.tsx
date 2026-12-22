@@ -49,7 +49,7 @@ const AdminProduct = ({
         isDeleteModalOpen={isDeleteModalOpen}
         setIsDeleteModalOpen={setIsDeleteModalOpen}
       />
-      <section className="flex gap-3 items-center h-full">
+      <section className="flex gap-3 rounded-[14px] aspect-square bg-gray-100 items-center h-full aspect-square">
         {product?.image?.url && (
           <div className="h-full rounded-[14px] aspect-square overflow-hidden">
             <Image
@@ -63,29 +63,29 @@ const AdminProduct = ({
         )}
       </section>
 
-      <section className="flex flex-col gap-4 text-[14px] h-full w-full justify-end">
+      <section className="flex flex-col gap-2 text-[14px] min-w-0 h-full w-full justify-end">
         <div className="flex text-[14px] text-text flex-col">
           <div className="text-[16px] text-secondary-700 font-semibold">
             {product?.price && `₦${product?.price}.00`}
           </div>
-          <div className="font-semibold">{product?.name}</div>
+          <div className="font-semibold truncate w-full">{product?.name}</div>
 
           <div className="">{product?.category}</div>
         </div>
         <div className="flex px-0 pt-[14px] border-t border-[#d8d8d8]">
           <button
             onClick={() => router.push(`/product/edit/${product._id}`)}
-            className="w-full active:opacity-70 mr-4 gap-2 h-[34px] rounded-[14px] flex justify-center items-center bg-text text-white"
+            className="w-full active:opacity-70 mr-4 gap-2 h-[34px] rounded-[14px] flex justify-center items-center pr-1 bg-text text-white"
           >
-            <ButtonIcon size={16} icon="/icons/admin-product-edit-icon.svg" />
-            <p className=" md:hidden xl:flex"> Edit </p>
+            <ButtonIcon size={16} icon="/icons/edit-icon.svg" />
+            <p className=" lg:hidden"> Edit </p>
           </button>
           <button
             onClick={() => setIsDeleteModalOpen(true)}
-            className="w-full h-[34px] rounded-[14px] flex justify-center items-center active:opacity-70 bg-primary-400 gap-2  text-white"
+            className="w-full h-[34px] rounded-[14px] flex justify-center items-center active:opacity-70 pr-1 bg-primary-400 gap-2  text-white"
           >
             <ButtonIcon size={16} icon="/icons/admin-product-delete-icon.svg" />
-            <p className=" md:hidden xl:flex">Delete </p>
+            <p className=" lg:hidden">Delete </p>
           </button>
         </div>
       </section>

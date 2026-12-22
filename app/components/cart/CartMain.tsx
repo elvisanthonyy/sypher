@@ -19,7 +19,7 @@ const CartMain = () => {
       </section>
 
       {cart?.length > 0 ? (
-        <section className="mt-3 flex flex-col lg:grid lg:grid-cols-3 gap-3 px-4 lg:px-[128px]">
+        <section className="mt-3 flex flex-col lg:grid lg:grid-cols-2 xl:grid-cols-3 gap-3 px-4 md:px-[128px]">
           {cart?.map((cartItem) => (
             <CartProductItem
               key={cartItem._id}

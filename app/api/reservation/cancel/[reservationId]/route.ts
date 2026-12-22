@@ -7,12 +7,15 @@ import { IUser } from "@/models/user";
 
 interface ReqBody {
   reservationId: string;
+  operationType: string;
 }
 
 const handler = async (req: Request) => {
   await dbConnect();
   const session = await getServerSession(authOptions);
-  const { reservationId } = (await req.json()) as ReqBody;
+  const { reservationId, operationType } = (await req.json()) as ReqBody;
+
+  console.log("type", operationType);
 
   if (!session) {
     return NextResponse.json({ message: "session not found" }, { status: 401 });
@@ -24,6 +27,20 @@ const handler = async (req: Request) => {
     if (!order) {
       return NextResponse.json(
         { message: "Something went wrong", status: "error" },
+        { status: 200 },
+      );
+    }
+
+    if (operationType === "complete") {
+      order?.status.push("success");
+
+      await order.save();
+
+      return NextResponse.json(
+        {
+          message: "Reservation has been completed successfully",
+          status: "okay",
+        },
         { status: 200 },
       );
     }

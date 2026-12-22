@@ -29,7 +29,7 @@ const AllProdMain = ({ products }: ChildProps) => {
           />
         ))}
       </div>
-      <div className="gap-3 flex flex-col gap-y-3 md:grid lg:px-[128px] lg:grid-cols-3 md:grid-cols-2 w-full px-4">
+      <div className="gap-3 flex flex-col gap-y-3 md:grid lg:px-[128px] xl:grid-cols-3 md:grid-cols-2 w-full px-4">
         {stateProducts?.map((product) => (
           <AdminProduct
             product={product}

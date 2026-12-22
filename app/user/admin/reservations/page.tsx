@@ -28,7 +28,7 @@ const page = async () => {
   return (
     <div className="w-full h-dvh pt-[64px] flex flex-col">
       <AdminNav
-        pageName="Orders"
+        pageName="Reservations"
         reservationNumber={data?.allReservations?.length}
       />
       <AdminOrderMain reservations={data?.allReservations} />

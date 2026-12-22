@@ -32,7 +32,7 @@ const page = async () => {
 
   return (
     <div className="w-full pt-20 min-h-dvh flex flex-col justify-start items-center gap-4">
-      <AdminNav />
+      <AdminNav pageName="main" />
       <AdminMain details={data?.details} />
     </div>
   );

@@ -33,7 +33,7 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
           ></Image>
         )}
       </div>
-      <div className="flex relative md:justify-center mb-10 gap-2 md:h-full md:py-2 flex-col h-fit w-full">
+      <div className="flex relative md:justify-center min-w-0 mb-10 gap-2 md:h-full md:py-2 flex-col h-fit w-full">
         <div className="flex h-fit justify-between items-center w-full">
           <div className="font-bold tracking-[-4%] flex items-center text-[16px] text-secondary-700">
             {`₦${product?.price?.toLocaleString()}`}
@@ -45,7 +45,9 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
         </div>
 
         <div className="flex flex-col gap-0">
-          <h1 className="text-[14px] font-semibold flex ">{product?.name}</h1>
+          <h1 className="text-[14px] font-semibold flex truncate">
+            {product?.name}
+          </h1>
 
           <div className="text-[14px]">{product?.category}</div>
         </div>

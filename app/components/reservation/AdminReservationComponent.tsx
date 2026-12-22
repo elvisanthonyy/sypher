@@ -50,14 +50,16 @@ const AdminOrderComponent = ({ reservation, selectedFilter }: ChildProps) => {
   const [isCompleteModalOpen, setIsCompleteModalOpen] = useState(false);
 
   //cancel order api
-  const cancelReservationApi = () => {
+  const cancelReservationApi = (type: string) => {
     api
       .put(`/api/reservation/cancel/${reservation?._id}`, {
         reservationId: reservation?._id,
+        operationType: type,
       })
       .then((res) => {
         if (res.data.status === "okay") {
           setIsCancelModalOpen(false);
+          setIsCompleteModalOpen(false);
           router.refresh();
         } else {
         }
