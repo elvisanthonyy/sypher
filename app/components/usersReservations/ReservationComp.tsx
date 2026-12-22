@@ -15,7 +15,7 @@ const progressBtns = [
   {
     label: "pending",
     iconUrl: "/icons/pending.svg",
-    color: "#FFDE00",
+    color: "#595959",
     textColor: "#F1B50E",
   },
   {

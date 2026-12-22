@@ -41,7 +41,7 @@ const ProductMain = ({ productProp }: ChildProps) => {
         <h1 className="text-[16px] font-semibold text-text">
           Similar Products
         </h1>
-        <div className="flex gap-2 pt-3 custom-scrollbar overflow-x-scroll justify-start items-center w-full ">
+        <div className="flex gap-2 pt-3 mb-30 custom-scrollbar overflow-x-scroll justify-start items-center w-full ">
           {products?.map((product: IProduct, index: number) => (
             <div key={product._id.toString()} className={`flex}`}>
               <ProductComponent product={product} />

@@ -30,7 +30,7 @@ const OneProduct = () => {
     }
   }, [product, cart]);
   return (
-    <div className="flex p-3 my-3 gap-8 w-full bg-white rounded-[16px] text-black border border-border justify-start pb-4 lg:flex-row items-start flex-col h-fit">
+    <div className="flex p-3 my-3 gap-4 md:gap-8 w-full bg-white rounded-[16px] text-black border border-border justify-start pb-4 lg:flex-row items-start flex-col h-fit">
       <section className="shrink-0 rounded-[4px] overflow-hidden border-b border-b-border w-full lg:w-[375px] lg:h-[333px] min-h-50 bg-gray-300">
         {product?.image?.url && (
           <Image
@@ -58,11 +58,15 @@ const OneProduct = () => {
                 </div>
               </div>
             </div>
+          </div>
+          <section className="flex flex-col gap-2">
+            <h3 className="text-[18px] tracking-[-4%] font-semibold text-[#454545]">
+              Description
+            </h3>
             <p className="text-[14px] leading-[19.6px] h-fit text-[#595959]">
               {product?.description}
             </p>
-          </div>
-
+          </section>
           <div className="fixed bg-white z-60 lg:absolute lg:bottom-0 lg:translate-x-0 lg:left-0 -translate-x-[50%] bottom-0 bg-white left-[50%] lg:px-0 px-5 md:px-[128px] md:pt-0 md:pb-0 pt-3 pb-5 w-full">
             {isInCart ? (
               <div className="w-full h-18 md:h-fit rounded-lg flex justify-between items-center ">
@@ -129,7 +133,7 @@ const OneProduct = () => {
           ))}
         </div>*/}
       </section>
-      <section className="w-fit pt-4 gap-2 flex flex-col">
+      <section className="w-fit pt-4 px-3 w-full md:w-auto gap-2 flex flex-col">
         <h3 className="text-[18px] tracking-[-4%] font-semibold text-[#454545]">
           Specifications
         </h3>
