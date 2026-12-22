@@ -45,7 +45,7 @@ const ProductComponent = ({ product, mainRange }: ChildProps) => {
         </div>
 
         <div className="flex flex-col gap-0">
-          <h1 className="text-[14px] font-semibold flex truncate">
+          <h1 className="text-[14px] break-words whitespace-normal font-semibold flex truncate">
             {product?.name}
           </h1>
 
