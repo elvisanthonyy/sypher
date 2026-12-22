@@ -42,8 +42,8 @@ const OneProduct = () => {
           />
         )}
       </section>
-      <section className="flex lg-py-4 lg:w-[40%] lg:items-center lg:h-[333px] lg:gap-6 lg:flex-row px-2 flex-col h-[50%] w-full ">
-        <div className="flex lg:flex-row pt-4 lg:items-start gap-8 lg:w-full relative lg:h-full flex-col gap-2">
+      <section className="flex lg-py-4 lg:w-[40%] lg:items-center lg:h-[333px] lg:gap-6 lg:flex-col px-2 flex-col h-[50%] w-full ">
+        <div className="flex lg:flex-col pt-4 lg:items-start gap-8 lg:w-full relative lg:h-full flex-col gap-2">
           <div className="flex flex-col gap-8">
             <div className="w-full text-[14px] text-[#77777] flex-col flex gap-3 justify-between">
               <div className="text-[16px] text-secondary-700 font-semibold">
@@ -60,7 +60,7 @@ const OneProduct = () => {
             </div>
           </div>
           <section className="flex flex-col gap-2">
-            <h3 className="text-[18px] tracking-[-4%] font-semibold text-[#454545]">
+            <h3 className="text-[16px] tracking-[-4%] font-semibold text-[#454545]">
               Description
             </h3>
             <p className="text-[14px] leading-[19.6px] h-fit text-[#595959]">
@@ -133,18 +133,18 @@ const OneProduct = () => {
           ))}
         </div>*/}
       </section>
-      <section className="w-fit pt-4 px-3 w-full md:w-auto gap-2 flex flex-col">
-        <h3 className="text-[18px] tracking-[-4%] font-semibold text-[#454545]">
+      <section className="w-fit pt-4 px-2 w-full md:w-auto gap-2 flex flex-col">
+        <h3 className="text-[16px] tracking-[-4%] font-semibold text-[#454545]">
           Specifications
         </h3>
-        <ul className="pt-2 border-t border-[#d8d8d8]">
+        <ul className="pt-2 w-full flex flex-col gap-2  border-t border-[#d8d8d8]">
           {product?.specifications?.map((spec, index) => (
             <li
               key={index}
-              className="text-[14px]  text-[#595959] items-center flex gap-2 text-text"
+              className="text-[14px] h-fit w-full no-wrap text-[#595959] items-center flex items-start gap-2 text-text"
             >
-              <span className="h-2 aspect-square rounded-full bg-primary-400"></span>
-              {spec}
+              <span className="h-2 aspect-square mt-2 rounded-full bg-primary-400"></span>
+              <p className="w-full whitespace-normal break-words">{spec}</p>
             </li>
           ))}
         </ul>

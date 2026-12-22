@@ -26,13 +26,13 @@ const SpecComponent = ({
       key={index}
       className={`text-[14px] px-2 transition-all ease-in-out duration-800 ${isEnabled && "border border-[#c7c7c7]"} w-full flex justify-between items-center flex bg-[#F0F0F0] py-1 rounded-[12px] gap-2 text-text`}
     >
-      <div>
-        <span className="h-2 mr-2 aspect-square rounded-full bg-primary-500"></span>
+      <div className="w-[90%] flex items-start">
+        <span className="h-1.5 mr-2 aspect-square rounded-full"></span>
 
         <input
           disabled={!isEnabled}
           type="text"
-          className="outline-0"
+          className="outline-0 w-full truncate"
           value={spec}
           onChange={(e) => {
             setIsAnySpecEmpty(false);
@@ -43,7 +43,7 @@ const SpecComponent = ({
       <div className="flex gap-2 items-center">
         {" "}
         <span
-          className={`${isEnabled ? "" : "bg-primary-400"} cursor-pointer p-2 rounded-full`}
+          className={`${isEnabled ? "" : "bg-text"} cursor-pointer p-2 rounded-full`}
           onClick={() => (isEnabled ? setIsEnabled(false) : setIsEnabled(true))}
         >
           <Icon
